@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zama Daily Quiz — Day 18</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      color: #fff;
+      background: linear-gradient(135deg, #4f46e5, #3b82f6);
+      text-align: center;
+      transition: background 0.5s ease;
+    }
+    .container {
+      max-width: 600px;
+      margin: 60px auto;
+      background: rgba(0, 0, 0, 0.4);
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+    h1, h2 {
+      margin-bottom: 20px;
+    }
+    button {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: rgba(255, 255, 255, 0.35);
+    }
+    #timer {
+      font-size: 18px;
+      margin: 10px 0;
+      color: #ffeb3b;
+    }
+    #startBtn {
+      background: #10b981;
+      font-size: 18px;
+      padding: 15px;
+      width: 60%;
+    }
+    #restartBtn {
+      background: #f59e0b;
+      padding: 15px;
+      width: 60%;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="introPage">
+    <h1>🧠 Zama Daily Quiz — Day 18</h1>
+    <p>10 questions • 10 seconds each ⏱️</p>
+    <p>Test your knowledge on FHE, Privacy & Zama’s tech!</p>
+    <button id="startBtn" onclick="startQuiz()">Start Quiz 🚀</button>
+  </div>
+
+  <div class="container" id="quizPage" style="display:none;">
+    <h2 id="question"></h2>
+    <div id="options"></div>
+    <p id="timer">Time left: <span id="time">10</span>s</p>
+  </div>
+
+  <div class="container" id="resultPage" style="display:none;">
+    <h1>🎯 Quiz Completed!</h1>
+    <p id="score"></p>
+    <button id="restartBtn" onclick="restartQuiz()">Play Again 🔄</button>
+  </div>
+
+  <script>
+    const quizData = [
+      { q: "What does Zama specialize in?", options: ["Social networks", "Fully Homomorphic Encryption", "NFTs"], correct: 1 },
+      { q: "What’s the main benefit of FHE in blockchain?", options: ["Private smart-contract execution", "Cheaper gas fees", "Faster blocks"], correct: 0 },
+      { q: "Which programming language powers TFHE-rs?", options: ["Java", "Rust", "Solidity"], correct: 1 },
+      { q: "What is Concrete ML used for?", options: ["Privacy-preserving AI models", "NFT creation", "Game design"], correct: 0 },
+      { q: "Who is the CEO of Zama?", options: ["Rand Hindi", "Vitalik Buterin", "Sam Altman"], correct: 0 },
+      { q: "Which layer enables privacy in FHEVM?", options: ["Confidential Layer", "Storage Layer", "Visual Layer"], correct: 0 },
+      { q: "What does “Homomorphic” mean?", options: ["Performing operations on encrypted data", "Removing encryption", "Sharing public keys"], correct: 0 },
+      { q: "What’s a big challenge of FHE?", options: ["Computation speed", "Transparency", "Open-source licenses"], correct: 0 },
+      { q: "Which file format is used to export Zama models?", options: [".onnx", ".mp4", ".docx"], correct: 0 },
+      { q: "What is Zama’s mission?", options: ["Make privacy the default for AI and blockchain", "Build a social app", "Create a wallet"], correct: 0 },
+    ];
+
+    let current = 0;
+    let score = 0;
+    let timer;
+    let timeLeft = 10;
+
+    function startQuiz() {
+      document.getElementById("introPage").style.display = "none";
+      document.getElementById("quizPage").style.display = "block";
+      showQuestion();
+    }
+
+    function showQuestion() {
+      if (current >= quizData.length) {
+        return showResult();
+      }
+      const q = quizData[current];
+      document.getElementById("question").textContent = q.q;
+      const optionsDiv = document.getElementById("options");
+      optionsDiv.innerHTML = "";
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.textContent = opt;
+        btn.onclick = () => checkAnswer(i);
+        optionsDiv.appendChild(btn);
+      });
+      resetTimer();
+    }
+
+    function resetTimer() {
+      clearInterval(timer);
+      timeLeft = 10;
+      document.getElementById("time").textContent = timeLeft;
+      timer = setInterval(() => {
+        timeLeft--;
+        document.getElementById("time").textContent = timeLeft;
+        if (timeLeft <= 0) {
+          clearInterval(timer);
+          nextQuestion();
+        }
+      }, 1000);
+    }
+
+    function checkAnswer(selected) {
+      if (selected === quizData[current].correct) {
+        score++;
+      }
+      nextQuestion();
+    }
+
+    function nextQuestion() {
+      clearInterval(timer);
+      current++;
+      showQuestion();
+    }
+
+    function showResult() {
+      document.getElementById("quizPage").style.display = "none";
+      document.getElementById("resultPage").style.display = "block";
+      document.getElementById("score").textContent = `You scored ${score} / ${quizData.length} ✅`;
+    }
+
+    function restartQuiz() {
+      current = 0;
+      score = 0;
+      document.getElementById("resultPage").style.display = "none";
+      startQuiz();
+    }
+  </script>
+</body>
+</html>
